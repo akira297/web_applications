@@ -1,151 +1,231 @@
 <?php
-$title = 'Коровкина К.Е. 241-351 ЛР1 PHP';
+
+function linkGen($x)
+{
+    $url = "?content=$x";
+
+    if (isset($_GET['type'])) {
+        $url .= "&type=" . $_GET['type'];
+    }
+
+    return ($x <= 9) ? "<a href='$url' class='n'>$x</a>" : $x;
+}
+
+function tableView()
+{
+    $c = $_GET['content'] ?? null;
+
+    echo "<div class='wrap'><table>";
+
+    if (!$c) {
+        for ($i = 2; $i <= 9; $i++) {
+            echo "<tr>";
+            for ($j = 2; $j <= 9; $j++) {
+                echo "<td>" . linkGen($i) . "×" . linkGen($j) . "=" . linkGen($i * $j) . "</td>";
+            }
+            echo "</tr>";
+        }
+    } else {
+        for ($j = 2; $j <= 9; $j++) {
+            echo "<tr><td>" . linkGen($c) . "×" . linkGen($j) . "=" . linkGen($c * $j) . "</td></tr>";
+        }
+    }
+
+    echo "</table></div>";
+}
+
+function divView()
+{
+    $c = $_GET['content'] ?? null;
+
+    echo "<div class='flex'>";
+
+    if (!$c) {
+        for ($i = 2; $i <= 9; $i++) {
+            echo "<div class='box'>";
+            for ($j = 2; $j <= 9; $j++) {
+                echo "<p>" . linkGen($i) . "×" . linkGen($j) . "=" . linkGen($i * $j) . "</p>";
+            }
+            echo "</div>";
+        }
+    } else {
+        echo "<div class='box'>";
+        for ($j = 2; $j <= 9; $j++) {
+            echo "<p>" . linkGen($c) . "×" . linkGen($j) . "=" . linkGen($c * $j) . "</p>";
+        }
+        echo "</div>";
+    }
+
+    echo "</div>";
+}
+
+/* ❗ ВАЖНО: теперь null */
+$type = $_GET['type'] ?? null;
 ?>
+
 <!DOCTYPE html>
-<html lang="ru">
+<html>
 
 <head>
     <meta charset="UTF-8">
-    <title><?php echo $title; ?></title>
 
     <style>
         body {
-            margin: 0;
-            padding: 90px 0 60px;
-            font-family: Arial;
-            background: #f4f6fb
-        }
-
-        header {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            height: 70px;
-            background: #4b6cb7;
-            color: #fff;
+            font-family: Verdana;
+            background: #f1f5f9;
             display: flex;
-            align-items: center;
-            justify-content: center
-        }
-
-        h2 {
-            text-align: center;
-        }
-
-        footer {
-            position: fixed;
-            bottom: 0;
-            width: 100%;
-            height: 40px;
-            background: #2f2f2f;
-            color: #ddd;
-            display: flex;
-            align-items: center;
-            justify-content: center
-        }
-
-        nav a {
-            color: #fff;
-            margin: 0 20px;
-            text-decoration: none;
-            font-size: 25px;
-        }
-
-        .active {
-            color: #b83dde
-        }
-
-        main {
-            padding: 25px;
-            display: flex;
-            flex-direction: column;
             justify-content: center;
         }
 
-        img {
-            width: 300px;
-            height: 300px;
-            margin: 20px;
-            border-radius: 40px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1)
+        .container {
+            background: white;
+            margin: 30px;
+            padding: 20px;
+            width: 900px;
+            border-radius: 10px;
+        }
+
+        h3 {
+            text-align: center;
+        }
+
+        /* ЛЕЙАУТ */
+        .layout {
+            display: flex;
+            gap: 20px;
+        }
+
+        /* ЛЕВОЕ МЕНЮ */
+        .side-menu {
+            width: 140px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .side-menu a {
+            padding: 7px;
+            background: #e2e8f0;
+            border-radius: 6px;
+            text-align: center;
+            text-decoration: none;
+            color: black;
+        }
+
+        .sel {
+            background: orange !important;
+            color: white;
+        }
+
+        /* ЗАГОЛОВКИ */
+        .menu-title {
+            text-align: center;
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 10px;
+        }
+
+        /* КОНТЕНТ */
+        .content {
+            flex: 1;
+        }
+
+        /* ЧИСЛА */
+        .n {
+            background: teal;
+            color: white;
+            padding: 3px 6px;
+            border-radius: 4px;
+        }
+
+        /* TABLE */
+        .wrap {
+            overflow-x: auto;
         }
 
         table {
+            width: 100%;
             border-collapse: collapse;
-            margin-top: 15px;
+            border: 1px solid black;
         }
 
-        td,
-        th {
-            border: 1px solid #aaa;
-            padding: 50px;
-            font-size: 40px;
-        }
-
-        .images {
-            display: flex;
-            justify-content: space-around;
-        }
-
-        h1 {
+        td {
+            padding: 6px;
             text-align: center;
-            font-size: 35px;
+            white-space: nowrap;
+            border: 1px solid black;
+        }
+
+        /* DIV */
+        .flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .box {
+            border: 1px solid #ccc;
+            padding: 8px;
+            border-radius: 6px;
+            width: 120px;
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            margin-top: 10px;
         }
     </style>
+
 </head>
 
 <body>
 
-    <header>
-        <nav>
-            <a href="<?php $link = 'index.php';
-                        $current_page = true;
-                        $name = 'Главная';
-                        echo $link; ?>" <?php if ($current_page) echo ' class="active"'; ?>><?php echo $name; ?></a>
-            <a href="<?php $link = 'workshops.php';
-                        $current_page = false;
-                        $name = 'Мастер-классы';
-                        echo $link; ?>" <?php if ($current_page) echo ' class="active"'; ?>><?php echo $name; ?></a>
-            <a href="<?php $link = 'gallery.php';
-                        $current_page = false;
-                        $name = 'Примеры работ';
-                        echo $link; ?>" <?php if ($current_page) echo ' class="active"'; ?>><?php echo $name; ?></a>
-        </nav>
-    </header>
+    <div class="container">
 
-    <main>
+        <h3>Таблица умножения</h3>
 
-        <h1>Студия маникюра</h1>
+        <div class="layout">
 
-        <h2>Добро пожаловать в студию маникюра. Мы создаём стильный и качественный дизайн ногтей,
-            используем современные материалы и профессиональные инструменты. Наша цель — подчеркнуть
-            индивидуальность клиента и обеспечить долговечный результат.</h2>
-        <table>
-            <?php echo '<tr><td>Услуга</td><td>Время</td><td>Цена</td></tr>'; ?>
-            <tr>
-                <td><?php echo 'Маникюр'; ?></td>
-                <td><?php echo '60 мин'; ?></td>
-                <td><?php echo '1200₽'; ?></td>
-            </tr>
-            <tr>
-                <td><?php echo 'Гель-лак'; ?></td>
-                <td><?php echo '80 мин'; ?></td>
-                <td><?php echo '1600₽'; ?></td>
-            </tr>
-        </table>
-        <div class="images">
-            <img src="./images/nail_static1.png">
-            <?php $img = (date('s') % 2) + 1;
-            echo '<img src="./images/nail' . $img . '.png">'; ?>
+            <!-- ЛЕВОЕ МЕНЮ -->
+            <div class="side-menu">
+
+                <div class="menu-title">Верстка</div>
+                <a href="?type=table" class="<?= $type === 'table' ? 'sel' : '' ?>">Table</a>
+                <a href="?type=div" class="<?= $type === 'div' ? 'sel' : '' ?>">Div</a>
+
+                <div class="menu-title">Таблица</div>
+                <a href="?" class="<?= !isset($_GET['content']) ? 'sel' : '' ?>">All</a>
+
+                <?php
+                for ($i = 2; $i <= 9; $i++) {
+                    echo "<a class='" . ((isset($_GET['content']) && $_GET['content'] == $i) ? 'sel' : '') .
+                        "' href='?content=$i" . ($type ? "&type=$type" : "") . "'>$i</a>";
+                }
+                ?>
+
+            </div>
+
+            <!-- КОНТЕНТ -->
+            <div class="content">
+                <?php
+                if (!$type || $type == 'table') tableView();
+                else divView();
+                ?>
+            </div>
+
         </div>
 
+        <div class="footer">
+            <?php
+            echo ($type === 'div' ? 'Div' : 'Table') . " | ";
+            echo isset($_GET['content']) ? "Column " . $_GET['content'] : "Full table";
+            echo " | " . date("d.m.Y H:i:s");
+            ?>
+        </div>
 
-    </main>
-
-    <footer>
-        Сформировано <?php date_default_timezone_set("Europe/Moscow");
-                        echo date('d.m.Y в H:i:s'); ?>
-    </footer>
+    </div>
 
 </body>
 
